@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Lab 🎀 Your Beauty Experiment</title>
+    <!-- Fixed Font Link -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="heartContainer"></div>
+
+    <!-- HOME PAGE -->
+    <div id="homePage" class="screen">
+        <div class="welcome-card">
+            <div class="streak-badge">🎀 EXPERIMENT DAY: <span id="streakCount">0</span> 🎀</div>
+            <h1 class="aesthetic-title">Glow Lab</h1>
+            <p class="girly-motto">The daily formula of your finest self.</p>
+            
+            <div class="affirmation-card">
+                <span class="card-label">Daily Manifestation ✨</span>
+                <p id="dailyAffirmation">"Initializing magic..."</p>
+            </div>
+
+            <div class="menu-buttons">
+                <button onclick="showScreen('journalPage')" class="main-btn">Dear Diary ✍️</button>
+                <button onclick="showScreen('progressPage')" class="main-btn">My Journey 🌸</button>
+                <button onclick="shareToInstagram()" class="share-btn">Share Story 📸</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JOURNAL VIEW -->
+    <div id="journalPage" class="screen hidden">
+        <div class="glass-card">
+            <button class="back-btn" onclick="showScreen('homePage')">← Exit Lab</button>
+            <h2 id="journalDateTitle">Lab Entry</h2>
+            <div class="goal-input">
+                <input type="text" id="goalInput" placeholder="Add a goal...">
+                <button onclick="addGoal()">+</button>
+            </div>
+            <ul id="goalList"></ul>
+
+            <div class="diary-section">
+                <h3>Lab Notes...</h3>
+                <p id="dailyPrompt" class="prompt-text"></p>
+                <textarea id="diaryInput" placeholder="Record your findings..."></textarea>
+            </div>
+
+            <div class="mood-section">
+                <h3>Specimen Mood 🩰</h3>
+                <div class="mood-options">
+                    <button onclick="setMood('happy', this)" class="mood-btn">😊</button>
+                    <button onclick="setMood('tired', this)" class="mood-btn">😴</button>
+                    <button onclick="setMood('inspired', this)" class="mood-btn">🤩</button>
+                    <button onclick="setMood('calm', this)" class="mood-btn">🧘</button>
+                </div>
+            </div>
+
+            <div class="upload-section">
+                <label for="photoInput" class="main-btn" style="width:auto; padding:10px 20px; font-size:0.8rem; cursor:pointer;">Choose Photo 📸</label>
+                <input type="file" id="photoInput" accept="image/*" onchange="handleImage(event)" style="display:none;">
+                <div id="photoPreviewJournal" class="photo-display" style="margin-top:10px;"></div>
+            </div>
+            
+            <button class="save-all-btn" onclick="saveDay()" style="background: var(--hot-pink); color:white; border:none; padding:15px 30px; border-radius:50px; font-weight:bold; margin-top:20px; cursor:pointer; width:100%;">Save Experiment ✨</button>
+        </div>
+    </div>
+
+    <!-- PROGRESS VIEW -->
+    <div id="progressPage" class="screen hidden">
+        <div class="glass-card">
+            <button class="back-btn" onclick="showScreen('homePage')">← Exit Lab</button>
+            
+            <div class="pixel-summary-header" style="display:flex; gap:10px; margin-top:15px;">
+                <button class="pixel-btn" onclick="toggleYearInPixels()">Pixel Spectrum 🎨</button>
+                <button class="pixel-btn" onclick="generateMonthlyCollage()">Visual Log 🖼️</button>
+            </div>
+            <div id="yearInPixels" class="pixel-grid hidden"></div>
+
+            <div class="cal-header">
+                <button onclick="changeMonth(-1)" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--hot-pink);">‹</button>
+                <h2 id="currentMonthYear">Timeline</h2>
+                <button onclick="changeMonth(1)" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--hot-pink);">›</button>
+            </div>
+            
+            <div id="calendar" class="calendar-grid"></div>
+            
+            <div id="dayDetails">
+                <h3 id="viewDate">Select a log 🎀</h3>
+                <div class="stats-container">
+                    <div id="circleGraph" class="donut-chart"></div>
+                    <div id="legend" style="flex:1; padding-left:15px; text-align:left;"></div>
+                </div>
+                <div id="photoPreview" class="photo-display"></div>
+            </div>
+
+            <div class="backup-section" style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+                <button class="backup-btn" onclick="downloadBackup()">Export 📥</button>
+                <label class="backup-btn" style="cursor:pointer;">
+                    Import 📤
+                    <input type="file" id="importInput" style="display:none;" onchange="importBackup(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="shareCanvas" width="1080" height="1920" style="display:none;"></canvas>
+    <script src="script.js"></script>
+</body>
+</html>
